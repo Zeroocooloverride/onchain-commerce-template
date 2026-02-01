@@ -29,7 +29,15 @@ vi.mock('next/image', () => {
       alt: string;
       width: number;
       height: number;
-    }) => <img src={src} alt={alt} width={width} height={height} />,
+    }) => (
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        data-testid="mock-next-image"
+      />
+    ),
   };
 });
 
@@ -39,7 +47,7 @@ describe('OnchainStoreItem', () => {
 
     expect(screen.getByText('Sample Product')).toBeInTheDocument();
     expect(screen.getByText('19.99 USDC')).toBeInTheDocument();
-    const imageElement = screen.getByAltText('123');
+    const imageElement = screen.getByAltText('Sample Product');
     expect(imageElement).toBeInTheDocument();
     expect(imageElement).toHaveAttribute('src', mockProduct.image);
     expect(imageElement).toHaveAttribute('width', '400');

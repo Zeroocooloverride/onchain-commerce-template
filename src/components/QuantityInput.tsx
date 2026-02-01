@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import type {
   Quantities,
   QuantityInputButtonReact,
@@ -15,7 +15,7 @@ function QuantityInputButton({
 }: QuantityInputButtonReact) {
   return (
     <button
-      className="flex h-8 w-8 items-center justify-center rounded border border-gray-200 p-0"
+      className="flex h-7 w-7 items-center justify-center rounded border border-gray-200 bg-white p-0 text-gray-700 shadow-[0_1px_0_rgba(15,23,42,0.04)] hover:border-gray-300 hover:bg-gray-50"
       onClick={onClick}
       type="button"
     >
@@ -28,22 +28,21 @@ function QuantityInputButton({
 export default function QuantityInput({ productId }: QuantityInputReact) {
   const { quantities, setQuantities } = useOnchainStoreContext();
 
-  const currentItemQuantity = useMemo(() => {
-    return quantities[productId] || 0;
-  }, [quantities, productId]);
+  const currentItemQuantity = quantities[productId] || 0;
 
   const handleIncrement = useCallback(() => {
     setQuantities((prev: Quantities) => {
-      return { ...prev, [productId]: currentItemQuantity + 1 };
+      const nextQuantity = (prev[productId] || 0) + 1;
+      return { ...prev, [productId]: nextQuantity };
     });
-  }, [currentItemQuantity, productId, setQuantities]);
+  }, [productId, setQuantities]);
 
   const handleDecrement = useCallback(() => {
-    const newQuantity = Math.max(0, currentItemQuantity - 1);
     setQuantities((prev: Quantities) => {
+      const newQuantity = Math.max(0, (prev[productId] || 0) - 1);
       return { ...prev, [productId]: newQuantity };
     });
-  }, [currentItemQuantity, productId, setQuantities]);
+  }, [productId, setQuantities]);
 
   return (
     <div className="flex items-center space-x-2">
@@ -52,7 +51,7 @@ export default function QuantityInput({ productId }: QuantityInputReact) {
         svg={<MinusSvg />}
         onClick={handleDecrement}
       />
-      <span className="w-8 text-center font-medium text-sm">
+      <span className="w-7 text-center font-medium text-xs">
         {currentItemQuantity}
       </span>
       <QuantityInputButton

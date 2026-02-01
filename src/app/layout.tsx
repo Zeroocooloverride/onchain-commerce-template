@@ -2,15 +2,7 @@ import type { Metadata } from 'next';
 import { NEXT_PUBLIC_URL } from '../config';
 
 import './global.css';
-import '@coinbase/onchainkit/styles.css';
-import dynamic from 'next/dynamic';
-
-const OnchainProviders = dynamic(
-  () => import('src/components/OnchainProviders'),
-  {
-    ssr: false,
-  },
-);
+import OnchainProviders from 'src/components/OnchainProviders';
 
 export const viewport = {
   width: 'device-width',
@@ -23,7 +15,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Onchain Commerce Template',
     description: 'Built with OnchainKit',
-    images: [`${NEXT_PUBLIC_URL}/vibes/vibes-19.png`],
+    images: [
+      NEXT_PUBLIC_URL
+        ? `${NEXT_PUBLIC_URL}/vibes/vibes-19.png`
+        : '/vibes/vibes-19.png',
+    ],
   },
 };
 
@@ -34,6 +30,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/onchainkit.css" />
+      </head>
       <body className="flex items-center justify-center">
         <OnchainProviders>{children}</OnchainProviders>
       </body>

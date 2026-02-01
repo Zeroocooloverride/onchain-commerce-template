@@ -34,22 +34,12 @@ export default function OnchainStoreCart({
   // }, []);
 
   // const chargeHandler = useCallback(() => {
-  //   const description = Object.keys(quantities)
-  //     .map((productId) => {
-  //       return `${productId}(${quantities[productId]})`;
-  //     })
-  //     .join(',');
-  //   const chargeDetails = {
-  //     name: 'commerce template charge',
-  //     description,
-  //     pricing_type: 'fixed_price',
-  //     local_price: {
-  //       amount: totalSum.toString(),
-  //       currency: 'USD',
-  //     },
-  //   };
-  //   return createCharge(chargeDetails);
-  // }, [createCharge, quantities, totalSum]);
+  //   const items = Object.keys(quantities).map((productId) => ({
+  //     id: productId,
+  //     quantity: quantities[productId],
+  //   }));
+  //   return createCharge({ items });
+  // }, [createCharge, quantities]);
 
   // const key = useMemo(() => {
   //   if (!quantities) return '';
@@ -67,26 +57,26 @@ export default function OnchainStoreCart({
   }, [setShowModal]);
 
   return (
-    <div className="-mx-[50vw] fixed right-1/2 bottom-0 left-1/2 w-screen border-gray-200 border-t bg-[white]">
+    <div className="-mx-[50vw] fixed right-1/2 bottom-0 left-1/2 w-screen border-gray-200 border-t bg-white/95 backdrop-blur-md shadow-[0_-8px_24px_rgba(15,23,42,0.12)]">
       {showModal && <OnchainStoreModal closeModal={closeModal} />}
-      <div className="mx-auto max-w-5xl ">
-        <div className="flex flex-col items-start justify-between py-4 md:flex-row md:items-center">
-          <div className="mb-2 hidden flex-col px-4 text-xs sm:flex md:mb-0 md:w-1/3 lg:px-6">
+      <div className="mx-auto max-w-5xl">
+        <div className="flex flex-col items-start justify-between py-3 md:flex-row md:items-center">
+          <div className="mb-2 hidden flex-col px-4 text-[11px] sm:flex md:mb-0 md:w-1/3 lg:px-6">
             <span>Built with OnchainKit</span>
             <a
               href="https://www.coinbase.com/legal/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="pt-1 text-[8px] text-gray-600 hover:text-gray-900"
+              className="pt-1 text-[10px] text-gray-600 hover:text-gray-900"
             >
               Privacy Policy
             </a>
           </div>
           <div className="flex w-full grow flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:gap-0 md:w-auto lg:px-6">
-            <h2 className="font-bold text-lg md:w-11/12">
+            <h2 className="font-bold text-[13px] tracking-wide text-gray-900 md:w-11/12">
               TOTAL {totalSum.toFixed(2)} USDC
             </h2>
-            <div className="w-64">
+            <div className="w-56">
               {/* TODO: comment back in to enable checkout flow */}
               {/* <Checkout
                 key={key}
